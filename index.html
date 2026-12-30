@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sri Lanka Bus Simulator</title>
+<style>
+body {
+  margin: 0;
+  background: #333;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+h2 { color: orange; }
+canvas {
+  background: #398b39;
+  width: 100%;
+  max-width: 600px;
+  height: 400px;
+  display: block;
+  margin: auto;
+}
+button {
+  padding: 15px 25px;
+  margin: 10px;
+  font-size: 20px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h2>🇱🇰 Sri Lanka Bus Simulator</h2>
+<p>Open World Bus Driving</p>
+
+<canvas id="game" width="400" height="400"></canvas>
+
+<button ontouchstart="left=true" ontouchend="left=false"
+onmousedown="left=true" onmouseup="left=false">⬅️</button>
+
+<button ontouchstart="right=true" ontouchend="right=false"
+onmousedown="right=true" onmouseup="right=false">➡️</button>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let busX = 175;
+let left = false;
+let right = false;
+
+function game() {
+  ctx.clearRect(0,0,400,400);
+
+  ctx.fillStyle = "#398b39";
+  ctx.fillRect(0,0,400,400);
+
+  ctx.fillStyle = "#444";
+  ctx.fillRect(80,0,240,400);
+
+  ctx.strokeStyle = "white";
+  ctx.setLineDash([25,20]);
+  ctx.beginPath();
+  ctx.moveTo(200,0);
+  ctx.lineTo(200,400);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  if(left && busX > 85) busX -= 3;
+  if(right && busX < 270) busX += 3;
+
+  ctx.fillStyle = "orange";
+  ctx.fillRect(busX,280,55,100);
+
+  ctx.fillStyle = "lightblue";
+  ctx.fillRect(busX+7,290,41,25);
+
+  ctx.fillStyle = "black";
+  ctx.fillRect(busX+5,350,10,18);
+  ctx.fillRect(busX+40,350,10,18);
+
+  requestAnimationFrame(game);
+}
+
+game();
+</script>
+</body>
+</html>
