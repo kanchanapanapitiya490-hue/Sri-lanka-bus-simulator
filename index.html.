@@ -5,85 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sri Lanka Bus Simulator</title>
 <style>
-body {
-  margin: 0;
-  background: #333;
-  color: white;
-  text-align: center;
-  font-family: Arial;
-}
-h2 { color: orange; }
-canvas {
-  background: #398b39;
-  width: 100%;
-  max-width: 600px;
-  height: 400px;
-  display: block;
-  margin: auto;
-}
-button {
-  padding: 15px 25px;
-  margin: 10px;
-  font-size: 20px;
-  border-radius: 10px;
-}
+body {margin:0;background:#87ceeb;text-align:center;font-family:Arial}
+h2 {color:#123}
+canvas {background:#65b95b;width:100%;max-width:500px;border:3px solid black}
+button {font-size:22px;padding:15px;margin:8px;border-radius:12px}
 </style>
 </head>
 <body>
-
 <h2>🇱🇰 Sri Lanka Bus Simulator</h2>
-<p>Open World Bus Driving</p>
-
-<canvas id="game" width="400" height="400"></canvas>
-
-<button ontouchstart="left=true" ontouchend="left=false"
-onmousedown="left=true" onmouseup="left=false">⬅️</button>
-
-<button ontouchstart="right=true" ontouchend="right=false"
-onmousedown="right=true" onmouseup="right=false">➡️</button>
-
+<canvas id="game" width="360" height="550"></canvas>
+<br>
+<button onclick="move(-1)">⬅️</button>
+<button onclick="move(1)">➡️</button>
+<button onclick="speed= !speed">🚍 GO</button>
 <script>
-const canvas = document.getElementById("game");
-const ctx = canvas.getContext("2d");
-
-let busX = 175;
-let left = false;
-let right = false;
-
-function game() {
-  ctx.clearRect(0,0,400,400);
-
-  ctx.fillStyle = "#398b39";
-  ctx.fillRect(0,0,400,400);
-
-  ctx.fillStyle = "#444";
-  ctx.fillRect(80,0,240,400);
-
-  ctx.strokeStyle = "white";
-  ctx.setLineDash([25,20]);
-  ctx.beginPath();
-  ctx.moveTo(200,0);
-  ctx.lineTo(200,400);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  if(left && busX > 85) busX -= 3;
-  if(right && busX < 270) busX += 3;
-
-  ctx.fillStyle = "orange";
-  ctx.fillRect(busX,280,55,100);
-
-  ctx.fillStyle = "lightblue";
-  ctx.fillRect(busX+7,290,41,25);
-
-  ctx.fillStyle = "black";
-  ctx.fillRect(busX+5,350,10,18);
-  ctx.fillRect(busX+40,350,10,18);
-
-  requestAnimationFrame(game);
+const c=document.getElementById("game");
+const x=c.getContext("2d");
+let bus=155, speed=false, road=0;
+function draw(){
+x.clearRect(0,0,360,550);
+x.fillStyle="#319b45";x.fillRect(0,0,360,550);
+x.fillStyle="#555";x.fillRect(65,0,230,550);
+x.strokeStyle="white";x.lineWidth=5;
+x.setLineDash([30,25]);x.beginPath();
+x.moveTo(180,road);x.lineTo(180,550);x.stroke();
+x.setLineDash([]);
+x.fillStyle="yellow";x.fillRect(bus,410,55,100);
+x.fillStyle="#111";x.fillRect(bus+7,420,41,25);
+x.fillStyle="#222";x.fillRect(bus+5,490,12,15);
+x.fillRect(bus+40,490,12,15);
+x.fillStyle="white";x.font="12px Arial";
+x.fillText("SRI LANKA",bus+5,455);
+if(speed)road=(road+5)%55;
+requestAnimationFrame(draw);
 }
-
-game();
+function move(n){bus=Math.max(70,Math.min(235,bus+n*25))}
+draw();
 </script>
 </body>
 </html>
